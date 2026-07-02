@@ -1,0 +1,7 @@
+package com.gov.chengdu.service;
+
+import com.baomidou.mybatisplus.extension.service.IService;
+import com.gov.chengdu.entity.BizComplaint;
+
+public interface BizComplaintService extends IService<BizComplaint> {
+}
