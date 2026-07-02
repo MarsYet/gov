@@ -8,7 +8,7 @@
     <div class="login-container">
       <div class="login-header">
         <div class="login-emblem"><img :src="LOGIN_EMBLEM" alt="政务系统标志" class="emblem-img" /></div>
-        <h1 class="login-title">成都市智慧政务工单管理系统</h1>
+        <h1 class="login-title">成都市智慧政务平台</h1>
         <p class="login-subtitle">Chengdu Smart Government Work Order Management System</p>
       </div>
       <div class="login-card">

@@ -1,5 +1,5 @@
 -- ============================================
--- 成都市智慧政务工单管理系统 - 数据库初始化
+-- 成都市智慧政务平台 - 数据库初始化
 -- ============================================
 SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS chengdu_gov DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -485,6 +485,7 @@ CREATE TABLE `cms_article_attachment` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='政务公开-文章附件表';
 
 -- 用户收藏事项表
+DROP TABLE IF EXISTS `biz_user_favorite`;
 CREATE TABLE `biz_user_favorite` (
   `id` BIGINT NOT NULL AUTO_INCREMENT,
   `user_id` BIGINT NOT NULL COMMENT '用户ID',
@@ -591,7 +592,7 @@ INSERT INTO `sys_dept` (`dept_name`, `dept_code`, `district_id`, `district_name`
 
 -- 系统配置
 INSERT INTO `sys_config` (`config_key`, `config_value`, `config_name`, `remark`) VALUES
-('system_name', '成都市智慧政务工单管理系统', '系统名称', ''),
+('system_name', '成都市智慧政务平台', '系统名称', ''),
 ('order_timeout_days', '7', '工单超期天数', '工作日'),
 ('upload_max_size', '10', '上传文件大小限制(MB)', ''),
 ('work_hours_start', '09:00', '工作开始时间', ''),

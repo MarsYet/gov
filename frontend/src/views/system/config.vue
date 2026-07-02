@@ -32,7 +32,7 @@ import { getConfigList, updateConfig } from '@/api'
 import { ElMessage } from 'element-plus'
 
 const form = ref({
-  systemName: '成都市智慧政务工单管理系统',
+  systemName: '成都市智慧政务平台',
   orderTimeout: 7,
   uploadMaxSize: 10,
   workStart: '',

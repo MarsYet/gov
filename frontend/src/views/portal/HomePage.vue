@@ -473,20 +473,24 @@ onMounted(async () => {
   loadCmsArticles()
   loadCmsHot()
 
+  // 公告（公开接口）
   try {
-    const [workRes, noticeRes] = await Promise.all([
-      getMyWorkorders({ page: 1, size: 5 }),
-      getNoticeList({ page: 1, size: 5 })
-    ])
-    const records = workRes.data?.records || workRes.data || []
-    recentWorks.value = records.slice(0, 5)
-    stats.value[0].value = workRes.data?.total || records.length
-    stats.value[1].value = records.filter(i => ['受理中', '审批中', '待办结'].includes(i.status)).length
-    stats.value[2].value = records.filter(i => i.status === '已办结').length
-    stats.value[3].value = records.filter(i => i.status === '已驳回').length
-
+    const noticeRes = await getNoticeList({ page: 1, size: 5 })
     notices.value = (noticeRes.data?.records || noticeRes.data || []).slice(0, 5)
   } catch {}
+
+  // 我的办件（需要登录）
+  if (userStore.isLoggedIn) {
+    try {
+      const workRes = await getMyWorkorders({ page: 1, size: 5 })
+      const records = workRes.data?.records || workRes.data || []
+      recentWorks.value = records.slice(0, 5)
+      stats.value[0].value = workRes.data?.total || records.length
+      stats.value[1].value = records.filter(i => ['受理中', '审批中', '待办结'].includes(i.status)).length
+      stats.value[2].value = records.filter(i => i.status === '已办结').length
+      stats.value[3].value = records.filter(i => i.status === '已驳回').length
+    } catch {}
+  }
 })
 </script>
 

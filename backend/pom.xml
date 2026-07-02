@@ -13,7 +13,7 @@
     <artifactId>chengdu-gov-workorder</artifactId>
     <version>1.0.0</version>
     <name>Chengdu Smart Government Work Order System</name>
-    <description>成都市智慧政务工单管理系统</description>
+    <description>成都市智慧政务平台</description>
     <properties>
         <java.version>17</java.version>
         <mybatis-plus.version>3.5.5</mybatis-plus.version>

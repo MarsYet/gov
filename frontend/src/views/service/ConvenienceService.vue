@@ -158,7 +158,7 @@
           <div class="items-container" v-loading="loading">
             <!-- 搜索结果：平铺展示 -->
             <template v-if="searchKeyword">
-              <EmptyState v-if="filteredItems.length === 0" description="未找到相关事项" />
+              <EmptyState v-if="!loading && filteredItems.length === 0" description="未找到相关事项" />
               <template v-else>
                 <div :class="viewMode === 'grid' ? 'service-grid' : 'service-list'">
                   <component
@@ -308,13 +308,13 @@
                     </template>
                   </component>
                 </div>
-                <EmptyState v-if="getMainCategoryItems(mainCat.id).length === 0" description="暂无事项" :size="80" />
+                <EmptyState v-if="!loading && getMainCategoryItems(mainCat.id).length === 0" description="暂无事项" :size="80" />
               </div>
             </template>
 
             <!-- 选中一级分类（无二级）：展示该分类全部事项 -->
             <template v-else-if="selectedMainCategory && selectedSubCategory === ''">
-              <EmptyState v-if="getMainCategoryItems(selectedCategory).length === 0" description="该分类暂无事项" />
+              <EmptyState v-if="!loading && getMainCategoryItems(selectedCategory).length === 0" description="该分类暂无事项" />
               <template v-else>
                 <div :class="viewMode === 'grid' ? 'service-grid' : 'service-list'">
                   <component
@@ -389,7 +389,7 @@
 
             <!-- 选中二级分类 -->
             <template v-else-if="selectedSubCategoryObj">
-              <EmptyState v-if="getSubCategoryItems(selectedSubCategory).length === 0" description="该分类暂无事项" />
+              <EmptyState v-if="!loading && getSubCategoryItems(selectedSubCategory).length === 0" description="该分类暂无事项" />
               <template v-else>
                 <div :class="viewMode === 'grid' ? 'service-grid' : 'service-list'">
                   <component
@@ -473,6 +473,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import {
   Search, Clock, Document, Grid, ArrowRight, ArrowDown, House, Bowl, Tools, Bell,
   Shop, Lock, CreditCard, Reading, OfficeBuilding, Van, Promotion, Star, List,
@@ -481,8 +482,10 @@ import {
 import { getServiceItems, getCategories } from '@/api'
 import { CATEGORY_ICONS, ICON_CITY } from '@/assets/images'
 import EmptyState from '@/components/EmptyState.vue'
+import { useUserStore } from '@/store/user'
 
 const router = useRouter()
+const userStore = useUserStore()
 const searchKeyword = ref('')
 const selectedCategory = ref('') // 一级分类ID
 const selectedSubCategory = ref('') // 二级分类ID
@@ -574,6 +577,11 @@ const loadServiceItems = async () => {
   try {
     const res = await getServiceItems({ pageSize: 200 })
     serviceItems.value = res.data?.records || res.data || []
+    console.log('[便民服务] 加载事项数据:', {
+      total: serviceItems.value.length,
+      firstItem: serviceItems.value[0],
+      categoryCodes: [...new Set(serviceItems.value.map(item => item.categoryCode))]
+    })
   } catch (error) {
     console.error('加载事项失败:', error)
   } finally {
@@ -704,9 +712,20 @@ const filteredItems = computed(() => {
 // 获取一级分类下的事项
 const getMainCategoryItems = (mainCatId) => {
   const mainCat = mainCategories.find(c => c.id === mainCatId)
-  if (!mainCat) return []
+  if (!mainCat) {
+    console.warn('[getMainCategoryItems] 未找到一级分类:', mainCatId)
+    return []
+  }
   const subCatCodes = mainCat.subCategories
-  return serviceItems.value.filter(item => subCatCodes.includes(item.categoryCode))
+  const filtered = serviceItems.value.filter(item => subCatCodes.includes(item.categoryCode))
+  console.log('[getMainCategoryItems]', {
+    mainCatId,
+    subCatCodes,
+    totalItems: serviceItems.value.length,
+    filteredCount: filtered.length,
+    sampleItemCodes: serviceItems.value.slice(0, 3).map(i => i.categoryCode)
+  })
+  return filtered
 }
 
 // 获取二级分类下的事项
@@ -746,6 +765,11 @@ const viewDetail = (item) => {
 
 // 一键办理
 const handleApply = (item) => {
+  if (!userStore.token) {
+    ElMessage.warning('请先登录后再办理')
+    router.push('/login')
+    return
+  }
   router.push({
     path: '/workorder/create',
     query: {
@@ -762,9 +786,17 @@ watch([selectedCategory, selectedSubCategory, searchKeyword], () => {
   currentPage.value = 1
 })
 
-onMounted(() => {
-  loadCategories()
-  loadServiceItems()
+onMounted(async () => {
+  await Promise.all([loadCategories(), loadServiceItems()])
+  console.log('[便民服务] 数据加载完成:', {
+    categoriesCount: categories.value.length,
+    itemsCount: serviceItems.value.length,
+    mainCategories: mainCategories.map(c => ({
+      id: c.id,
+      subCategories: c.subCategories,
+      itemCount: getMainCategoryItems(c.id).length
+    }))
+  })
 })
 </script>
 

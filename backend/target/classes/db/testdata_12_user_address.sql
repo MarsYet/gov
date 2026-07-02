@@ -1,6 +1,7 @@
 -- ============================================
 -- 用户邮寄地址测试数据
 -- ============================================
+SET NAMES utf8mb4;
 USE chengdu_gov;
 
 INSERT IGNORE INTO `sys_user_address` (`user_id`, `contact_name`, `contact_phone`, `province`, `city`, `district`, `detail_address`, `postal_code`, `is_default`, `address_tag`) VALUES

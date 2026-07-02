@@ -200,6 +200,11 @@ const goBack = () => {
 }
 
 const goToApply = () => {
+  if (!userStore.token) {
+    ElMessage.warning('请先登录后再申请')
+    router.push('/login')
+    return
+  }
   router.push({
     path: '/workorder/create',
     query: {

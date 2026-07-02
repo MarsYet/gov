@@ -2,6 +2,7 @@
 -- 数据库迁移脚本 - 添加服务对象字段
 -- 用于区分个人/法人/企业服务
 -- ============================================
+SET NAMES utf8mb4;
 USE chengdu_gov;
 
 -- 给 biz_service_item 表添加 target_audience 字段

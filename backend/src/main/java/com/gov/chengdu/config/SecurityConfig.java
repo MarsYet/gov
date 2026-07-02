@@ -67,9 +67,13 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/cms/articles/recommend").permitAll()
                 .requestMatchers(HttpMethod.GET, "/cms/articles/carousel").permitAll()
                 .requestMatchers(HttpMethod.GET, "/cms/article/**").permitAll()
-                .requestMatchers(HttpMethod.PUT, "/cms/attachment/**/download").permitAll()
+                .requestMatchers(HttpMethod.PUT, "/cms/attachment/**").permitAll()
                 // 政务服务事项公开访问
                 .requestMatchers(HttpMethod.GET, "/service-item/**").permitAll()
+                // 事项分类公开访问
+                .requestMatchers(HttpMethod.GET, "/system/category/list").permitAll()
+                // 公告公开访问
+                .requestMatchers(HttpMethod.GET, "/system/notice/list").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

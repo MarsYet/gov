@@ -51,31 +51,31 @@ const routes = [
         path: 'portal',
         name: 'Portal',
         component: PortalHome,
-        meta: { title: '办事大厅' }
+        meta: { title: '办事大厅', allowAnonymous: true }
       },
       {
         path: 'service/items',
         name: 'ServiceItemList',
         component: ServiceItemList,
-        meta: { title: '事项列表' }
+        meta: { title: '事项列表', allowAnonymous: true }
       },
       {
         path: 'service/item/:id',
         name: 'ServiceItemDetail',
         component: ServiceItemDetail,
-        meta: { title: '事项详情' }
+        meta: { title: '事项详情', allowAnonymous: true }
       },
       {
         path: 'service/section',
         name: 'ServiceSection',
         component: () => import('@/views/service/SectionPage.vue'),
-        meta: { title: '事项分类' }
+        meta: { title: '事项分类', allowAnonymous: true }
       },
       {
         path: 'convenience',
         name: 'ConvenienceService',
         component: () => import('@/views/service/ConvenienceService.vue'),
-        meta: { title: '便民服务' }
+        meta: { title: '便民服务', allowAnonymous: true }
       },
       {
         path: 'my-certificates',
@@ -235,7 +235,7 @@ const routes = [
         path: 'profile',
         name: 'Profile',
         component: Profile,
-        meta: { title: '个人中心' }
+        meta: { title: '个人中心', allowAnonymous: true }
       }
     ]
   },
@@ -260,10 +260,9 @@ router.beforeEach((to, _from, next) => {
   const userStore = useUserStore()
   const token = userStore.token
 
-  // 根路径：按角色跳转
+  // 根路径：跳转到办事大厅（未登录也可访问）
   if (to.path === '/') {
-    if (!token) return next('/login')
-    return next(userStore.isCitizen ? '/portal' : '/dashboard')
+    return next('/portal')
   }
 
   // 公开页面（登录页）

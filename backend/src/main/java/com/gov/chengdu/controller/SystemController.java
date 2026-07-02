@@ -59,8 +59,18 @@ public class SystemController {
     @PutMapping("/district")
     @PreAuthorize("hasAnyRole('city_admin','super_admin')")
     public Result<String> updateDistrict(@RequestBody SysDistrict district) {
-        districtService.updateById(district);
-        return Result.ok();
+        if (district == null || district.getId() == null) {
+            return Result.fail("区划ID不能为空");
+        }
+        if (district.getDistrictName() == null || district.getDistrictName().trim().isEmpty()) {
+            return Result.fail("区划名称不能为空");
+        }
+        try {
+            districtService.updateById(district);
+            return Result.ok("更新成功");
+        } catch (Exception e) {
+            return Result.fail("更新失败：" + e.getMessage());
+        }
     }
 
     // ============ 部门管理 ============
@@ -81,8 +91,18 @@ public class SystemController {
     @PutMapping("/dept")
     @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")
     public Result<String> updateDept(@RequestBody SysDept dept) {
-        deptService.updateDept(dept);
-        return Result.ok("更新成功");
+        if (dept == null || dept.getId() == null) {
+            return Result.fail("部门ID不能为空");
+        }
+        if (dept.getDeptName() == null || dept.getDeptName().trim().isEmpty()) {
+            return Result.fail("部门名称不能为空");
+        }
+        try {
+            deptService.updateDept(dept);
+            return Result.ok("更新成功");
+        } catch (Exception e) {
+            return Result.fail("更新失败：" + e.getMessage());
+        }
     }
 
     @OperationLog(module = "系统管理", action = "删除部门")
@@ -128,8 +148,15 @@ public class SystemController {
     @PutMapping("/user")
     @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")
     public Result<String> updateUser(@RequestBody SysUser user) {
-        userService.updateUser(user);
-        return Result.ok("更新成功");
+        if (user == null || user.getId() == null) {
+            return Result.fail("用户ID不能为空");
+        }
+        try {
+            userService.updateUser(user);
+            return Result.ok("更新成功");
+        } catch (Exception e) {
+            return Result.fail("更新失败：" + e.getMessage());
+        }
     }
 
     @OperationLog(module = "系统管理", action = "重置密码")
@@ -210,8 +237,18 @@ public class SystemController {
     @PutMapping("/notice")
     @PreAuthorize("hasAnyRole('city_admin','super_admin','district_admin')")
     public Result<String> updateNotice(@RequestBody SysNotice notice) {
-        noticeMapper.updateById(notice);
-        return Result.ok("更新成功");
+        if (notice == null || notice.getId() == null) {
+            return Result.fail("公告ID不能为空");
+        }
+        if (notice.getTitle() == null || notice.getTitle().trim().isEmpty()) {
+            return Result.fail("公告标题不能为空");
+        }
+        try {
+            noticeMapper.updateById(notice);
+            return Result.ok("更新成功");
+        } catch (Exception e) {
+            return Result.fail("更新失败：" + e.getMessage());
+        }
     }
 
     @OperationLog(module = "系统管理", action = "删除公告")
@@ -296,8 +333,15 @@ public class SystemController {
     @PutMapping("/role")
     @PreAuthorize("hasAnyRole('super_admin')")
     public Result<String> updateRole(@RequestBody SysRole role) {
-        roleMapper.updateById(role);
-        return Result.ok("更新成功");
+        if (role == null || role.getId() == null) {
+            return Result.fail("角色ID不能为空");
+        }
+        try {
+            roleMapper.updateById(role);
+            return Result.ok("更新成功");
+        } catch (Exception e) {
+            return Result.fail("更新失败：" + e.getMessage());
+        }
     }
 
     // ============ 操作日志 ============

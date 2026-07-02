@@ -37,6 +37,7 @@
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/mapper/BizWorkorderLogMapper.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/BizWorkorderService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/annotation/OperationLog.java
+/Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/controller/FileProxyController.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/mapper/SysNotificationMapper.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/BizServiceItemService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/entity/SysRole.java

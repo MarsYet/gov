@@ -754,6 +754,21 @@ async function handleAvatarUpload({ file }) {
 }
 
 onMounted(() => {
+  // 检查是否登录，未登录则提示并跳转
+  if (!userStore.isLoggedIn) {
+    ElMessageBox.alert('请先登录后再访问个人中心', '提示', {
+      confirmButtonText: '去登录',
+      showCancelButton: true,
+      cancelButtonText: '返回首页',
+      type: 'warning'
+    }).then(() => {
+      router.push('/login')
+    }).catch(() => {
+      router.push('/portal')
+    })
+    return
+  }
+  
   loadWorkorders()
   loadComplaints()
   loadCertificates()

@@ -24,10 +24,14 @@ echo "  成都市智慧政务系统 - 数据库重置脚本"
 echo "=========================================="
 echo ""
 
-# 检查 MySQL 客户端是否可用
-if ! command -v mysql &> /dev/null; then
+# 检查 MySQL 客户端是否可用 (优先使用 docker exec)
+USE_DOCKER=false
+if docker ps --format '{{.Names}}' | grep -q "^gov-mysql$"; then
+    USE_DOCKER=true
+    echo -e "${GREEN}检测到 MySQL Docker 容器，使用 docker exec 执行 SQL${NC}"
+elif ! command -v mysql &> /dev/null; then
     echo -e "${RED}错误: 未找到 MySQL 客户端${NC}"
-    echo "请确保已安装 MySQL 客户端工具"
+    echo "请确保已安装 MySQL 客户端工具或启动 Docker 容器"
     exit 1
 fi
 
@@ -69,11 +73,22 @@ for sql_file in "${SQL_FILES[@]}"; do
     echo -e "${GREEN}正在执行: $sql_file${NC}"
     
     # 执行 SQL 文件
-    if mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASS" < "$file_path" 2>&1; then
-        echo -e "${GREEN}✓ $sql_file 执行成功${NC}"
+    if [ "$USE_DOCKER" = true ]; then
+        # 使用 docker exec 执行
+        if docker exec -i gov-mysql mysql --default-character-set=utf8mb4 -u "$DB_USER" -p"$DB_PASS" "$DB_NAME" < "$file_path" 2>&1; then
+            echo -e "${GREEN}✓ $sql_file 执行成功${NC}"
+        else
+            echo -e "${RED}✗ $sql_file 执行失败${NC}"
+            exit 1
+        fi
     else
-        echo -e "${RED}✗ $sql_file 执行失败${NC}"
-        exit 1
+        # 使用本地 mysql 客户端执行
+        if mysql -h "$DB_HOST" -P "$DB_PORT" -u "$DB_USER" -p"$DB_PASS" < "$file_path" 2>&1; then
+            echo -e "${GREEN}✓ $sql_file 执行成功${NC}"
+        else
+            echo -e "${RED}✗ $sql_file 执行失败${NC}"
+            exit 1
+        fi
     fi
     
     echo ""

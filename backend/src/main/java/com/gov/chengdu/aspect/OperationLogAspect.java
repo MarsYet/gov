@@ -47,7 +47,6 @@ public class OperationLogAspect {
             }
         }
     }
-
     private void saveLog(ProceedingJoinPoint joinPoint, OperationLog opLog, long costTime) {
         SysOperationLog logEntry = new SysOperationLog();
 
@@ -56,7 +55,7 @@ public class OperationLogAspect {
         if (user != null) {
             logEntry.setUserId(user.getUserId());
             logEntry.setUsername(user.getUsername());
-            logEntry.setRealName(user.getRealName());
+            logEntry.setRealName(user.getRealName() != null ? user.getRealName() : user.getUsername());
         }
 
         // 模块/操作/描述
@@ -72,7 +71,7 @@ public class OperationLogAspect {
             logEntry.setUserAgent(request.getHeader("User-Agent"));
         }
 
-        // 请求参数（排除 HttpServletRequest/Response 等非业务参数）
+        // 请求参数
         logEntry.setRequestParams(getRequestParams(joinPoint));
 
         logEntry.setCostTime(costTime);

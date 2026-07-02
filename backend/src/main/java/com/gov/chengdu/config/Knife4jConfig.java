@@ -14,9 +14,9 @@ public class Knife4jConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("成都市智慧政务工单管理系统")
+                        .title("成都市智慧政务平台")
                         .version("1.0.0")
-                        .description("成都市智慧政务工单管理系统API接口文档")
+                        .description("成都市智慧政务平台API接口文档")
                         .contact(new Contact().name("成都市政务服务中心").email("admin@chengdu.gov.cn"))
                         .license(new License().name("Apache 2.0").url("https://www.apache.org/licenses/LICENSE-2.0")));
     }

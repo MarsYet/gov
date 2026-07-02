@@ -46,6 +46,7 @@ com/gov/chengdu/vo/StatisticsVO.class
 com/gov/chengdu/security/UserPrincipal.class
 com/gov/chengdu/security/JwtUtil.class
 com/gov/chengdu/service/impl/BizWorkorderServiceImpl.class
+com/gov/chengdu/controller/FileProxyController.class
 com/gov/chengdu/mapper/SysDistrictMapper.class
 com/gov/chengdu/mapper/BizCertificateMapper.class
 com/gov/chengdu/entity/SysUserAddress.class

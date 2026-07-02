@@ -80,8 +80,8 @@ public class CmsController {
         } else {
             // 默认按置顶+优先级+发布时间
             wrapper.orderByDesc(CmsArticle::getIsTop)
-                   .orderByDesc(CmsArticle::getPriority)
-                   .orderByDesc(CmsArticle::getPublishTime);
+                    .orderByDesc(CmsArticle::getPriority)
+                    .orderByDesc(CmsArticle::getPublishTime);
         }
 
         Page<CmsArticle> result = articleMapper.selectPage(new Page<>(page, pageSize), wrapper);
@@ -326,8 +326,8 @@ public class CmsController {
         }
 
         wrapper.orderByDesc(CmsArticle::getIsTop)
-               .orderByDesc(CmsArticle::getPriority)
-               .orderByDesc(CmsArticle::getCreateTime);
+                .orderByDesc(CmsArticle::getPriority)
+                .orderByDesc(CmsArticle::getCreateTime);
         Page<CmsArticle> result = articleMapper.selectPage(new Page<>(page, pageSize), wrapper);
         result.getRecords().forEach(a -> a.setContent(null));
         return Result.ok(PageResult.of(result.getTotal(), result.getRecords()).page(page, pageSize));
@@ -510,6 +510,7 @@ public class CmsController {
     @PutMapping("/admin/article/{id}/audit")
     @PreAuthorize("hasAnyRole('super_admin','city_admin','district_admin')")
     public Result<String> auditArticle(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        log.info("AUDIT id={} body={}", id, body);
         CmsArticle a = articleMapper.selectById(id);
         if (a == null) return Result.fail("文章不存在");
         String status = body.get("status");
@@ -529,7 +530,7 @@ public class CmsController {
     // ============================================================
 
     private LambdaQueryWrapper<CmsArticle> buildPublicWrapper(Long columnId, String keyword, String deptName,
-                                                                String startDate, String endDate) {
+                                                              String startDate, String endDate) {
         LambdaQueryWrapper<CmsArticle> wrapper = new LambdaQueryWrapper<CmsArticle>()
                 .eq(CmsArticle::getStatus, "published");
         if (columnId != null) wrapper.eq(CmsArticle::getColumnId, columnId);
