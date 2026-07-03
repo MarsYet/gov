@@ -16,6 +16,7 @@ com/gov/chengdu/controller/BizServiceItemController.class
 com/gov/chengdu/mapper/CmsArticleAttachmentMapper.class
 com/gov/chengdu/annotation/OperationLog.class
 com/gov/chengdu/controller/ComplaintController.class
+com/gov/chengdu/config/OssUrlRewriteFilter$CaptureResponseWrapper.class
 com/gov/chengdu/ChengduGovApplication.class
 com/gov/chengdu/entity/SysLoginLog.class
 com/gov/chengdu/mapper/SysConfigMapper.class
@@ -70,6 +71,7 @@ com/gov/chengdu/entity/BizComplaint.class
 com/gov/chengdu/entity/BizCertificate.class
 com/gov/chengdu/common/exception/GlobalExceptionHandler.class
 com/gov/chengdu/service/impl/SysUserAddressServiceImpl.class
+com/gov/chengdu/config/OssUrlRewriteFilter.class
 com/gov/chengdu/config/RedisConfig.class
 com/gov/chengdu/mapper/SysUserMapper.class
 com/gov/chengdu/mapper/CmsColumnMapper.class
@@ -101,6 +103,8 @@ com/gov/chengdu/entity/SysNotification.class
 com/gov/chengdu/entity/CmsArticleAttachment.class
 com/gov/chengdu/service/BizComplaintLogService.class
 com/gov/chengdu/controller/UserAddressController.class
+com/gov/chengdu/service/CacheWarmupService.class
+com/gov/chengdu/config/OssUrlRewriteFilter$CaptureResponseWrapper$1.class
 com/gov/chengdu/entity/SysCategory.class
 com/gov/chengdu/service/impl/BizComplaintServiceImpl.class
 com/gov/chengdu/common/enums/OrderStatus.class

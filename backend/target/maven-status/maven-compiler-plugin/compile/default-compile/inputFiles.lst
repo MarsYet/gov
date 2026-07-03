@@ -1,4 +1,5 @@
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/mapper/BizProcessStepMapper.java
+/Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/config/OssUrlRewriteFilter.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/entity/CmsArticleAttachment.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/controller/ComplaintController.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/controller/BizCertificateController.java
@@ -90,6 +91,7 @@
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/BizComplaintLogService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/mapper/SysDeptMapper.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/SysUserService.java
+/Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/CacheWarmupService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/impl/StatisticsServiceImpl.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/dto/RateDTO.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/entity/SysLoginLog.java
