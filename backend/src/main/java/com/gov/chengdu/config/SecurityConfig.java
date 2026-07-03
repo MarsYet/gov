@@ -57,7 +57,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers("/doc.html", "/webjars/**", "/v3/api-docs/**", "/swagger-resources/**").permitAll()
-                .requestMatchers("/error", "/favicon.ico", "/uploads/**").permitAll()
+                .requestMatchers("/error", "/favicon.ico", "/uploads/**", "/files/**", "/sse/**").permitAll()
                 // 政务公开前台公开访问（栏目、文章列表、文章详情、附件下载计数）
                 .requestMatchers(HttpMethod.GET, "/cms/columns").permitAll()
                 .requestMatchers(HttpMethod.GET, "/cms/articles").permitAll()

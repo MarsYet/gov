@@ -39,6 +39,7 @@
           <span class="crumb-current">{{ pageTitle }}</span>
         </div>
         <div class="topbar-right">
+          <NotificationBell />
           <el-badge :value="noticeCount" :hidden="noticeCount===0" :max="99">
             <el-icon class="topbar-icon" @click="$router.push('/notice/list')"><Bell /></el-icon>
           </el-badge>

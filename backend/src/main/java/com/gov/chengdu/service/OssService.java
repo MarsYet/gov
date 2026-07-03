@@ -44,7 +44,6 @@ public class OssService {
 
     @PostConstruct
     public void init() {
-        // 解析为绝对路径，避免 Tomcat 临时目录问题
         this.resolvedUploadPath = Paths.get(localUploadPath).toAbsolutePath().normalize();
         try {
             Files.createDirectories(resolvedUploadPath);
@@ -78,7 +77,7 @@ public class OssService {
     }
 
     /**
-     * 上传文件到 OSS / 本地兜底
+     * 上传文件 - OSS 可用则上传 OSS，不可用或失败则存本地
      */
     public String uploadFile(MultipartFile file, String folder) {
         String originalFilename = file.getOriginalFilename();
@@ -91,28 +90,32 @@ public class OssService {
         String objectKey = folder + "/" + dateDir + "/" + fileName;
 
         if (!isOssAvailable()) {
-            return uploadToLocal(file, fileName, dateDir, objectKey);
+            return uploadToLocal(file, objectKey);
         }
 
         try {
             PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, objectKey, file.getInputStream());
             ossClient.putObject(putObjectRequest);
             String url = "https://" + bucketName + "." + endpoint + "/" + objectKey;
-            log.info("文件上传成功: {}", url);
+            log.info("OSS 上传成功: {}", url);
             return url;
         } catch (Exception e) {
             log.error("OSS 上传失败，回退到本地存储", e);
-            return uploadToLocal(file, fileName, dateDir, objectKey);
+            return uploadToLocal(file, objectKey);
         }
     }
 
-    private String uploadToLocal(MultipartFile file, String fileName, String dateDir, String objectKey) {
+    /**
+     * 本地存储：文件路径和 URL 完全对应
+     * URL:  /api/files/local/article/2026/07/03/xxx.jpeg
+     * 文件: {uploads}/article/2026/07/03/xxx.jpeg
+     */
+    private String uploadToLocal(MultipartFile file, String objectKey) {
         try {
-            Path localDir = resolvedUploadPath.resolve(dateDir);
-            Files.createDirectories(localDir);
-            Path localFile = localDir.resolve(fileName);
+            Path localFile = resolvedUploadPath.resolve(objectKey);
+            Files.createDirectories(localFile.getParent());
             file.transferTo(localFile.toFile());
-            String proxyUrl = "/files/local/" + objectKey;
+            String proxyUrl = "/api/files/local/" + objectKey;
             log.info("本地存储成功: {} -> {}", localFile, proxyUrl);
             return proxyUrl;
         } catch (Exception e) {
@@ -121,12 +124,9 @@ public class OssService {
         }
     }
 
-    /**
-     * 获取文件输入流（用于下载/代理）
-     */
     public InputStream getFileStream(String fileUrl) {
-        if (fileUrl != null && fileUrl.startsWith("/files/local/")) {
-            String objectKey = fileUrl.replace("/files/local/", "");
+        if (fileUrl != null && fileUrl.startsWith("/api/files/local/")) {
+            String objectKey = fileUrl.replace("/api/files/local/", "");
             return getLocalFileStreamByKey(objectKey);
         }
         String objectKey = extractObjectKey(fileUrl);

@@ -15,6 +15,14 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:28080',
         changeOrigin: true
+      },
+      '/files': {
+        target: 'http://localhost:28080/api',
+        changeOrigin: true
+      },
+      '/uploads': {
+        target: 'http://localhost:28080',
+        changeOrigin: true
       }
     }
   },

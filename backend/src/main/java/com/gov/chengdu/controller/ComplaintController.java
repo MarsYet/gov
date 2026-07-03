@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gov.chengdu.annotation.OperationLog;
 import com.gov.chengdu.common.PageResult;
+import com.gov.chengdu.annotation.RateLimit;
 import com.gov.chengdu.common.Result;
 import com.gov.chengdu.entity.*;
 import com.gov.chengdu.mapper.SysCategoryMapper;
@@ -40,6 +41,7 @@ public class ComplaintController {
     // ============================================================
 
     @OperationLog(module = "投诉建议", action = "提交")
+    @RateLimit(key = "submit", limit = 3, window = 60, message = "提交过于频繁，请1分钟后再试")
     @PostMapping("/submit")
     @PreAuthorize("hasAnyRole('citizen')")
     public Result<BizComplaint> submit(@RequestBody Map<String, Object> body) {

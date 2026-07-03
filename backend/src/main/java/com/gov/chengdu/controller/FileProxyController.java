@@ -42,7 +42,7 @@ public class FileProxyController {
 
     private Path resolvedUploadPath;
     private Path cacheDir;
-    private static final long BROWSER_MAX_AGE_SECONDS = 365L * 24 * 60 * 60;
+    private static final long BROWSER_MAX_AGE_SECONDS = 30L * 60;
 
     @PostConstruct
     public void init() {

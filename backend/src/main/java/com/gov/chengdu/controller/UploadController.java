@@ -1,6 +1,8 @@
 package com.gov.chengdu.controller;
 
+import com.gov.chengdu.annotation.RateLimit;
 import com.gov.chengdu.common.Result;
+import com.gov.chengdu.mq.MqProducer;
 import com.gov.chengdu.service.OssService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +18,7 @@ import java.util.*;
 public class UploadController {
 
     private final OssService ossService;
+    private final MqProducer mqProducer;
 
     /**
      * 上传单个文件到 OSS
@@ -23,6 +26,7 @@ public class UploadController {
      * @param folder 存储文件夹（可选，默认 attachment）
      * @return 文件 URL 和原始文件名
      */
+    @RateLimit(key = "upload", limit = 10, window = 60, message = "上传过于频繁，请1分钟后再试")
     @PostMapping("/image")
     public Result<Map<String, String>> uploadImage(
             @RequestParam("file") MultipartFile file,
@@ -30,6 +34,7 @@ public class UploadController {
         try {
             String originalName = file.getOriginalFilename();
             String url = ossService.uploadFile(file, folder);
+            mqProducer.sendCacheWarm(url);
             return Result.ok(Map.of("url", url, "name", originalName != null ? originalName : "file"));
         } catch (Exception e) {
             log.error("文件上传失败", e);
@@ -53,6 +58,7 @@ public class UploadController {
                 String originalName = file.getOriginalFilename();
                 String url = ossService.uploadFile(file, folder);
                 results.add(Map.of("url", url, "name", originalName != null ? originalName : "file"));
+                mqProducer.sendCacheWarm(url);
             }
             return Result.ok(results);
         } catch (Exception e) {
@@ -66,11 +72,13 @@ public class UploadController {
      * @param file 上传的文件
      * @return 文件 URL 和原始文件名
      */
+    @RateLimit(key = "upload", limit = 10, window = 60, message = "上传过于频繁，请1分钟后再试")
     @PostMapping("/material")
     public Result<Map<String, String>> uploadMaterial(@RequestParam("file") MultipartFile file) {
         try {
             String originalName = file.getOriginalFilename();
             String url = ossService.uploadFile(file, "material");
+            mqProducer.sendCacheWarm(url);
             return Result.ok(Map.of("url", url, "name", originalName != null ? originalName : "file"));
         } catch (Exception e) {
             log.error("材料上传失败", e);
@@ -83,11 +91,13 @@ public class UploadController {
      * @param file 上传的文件
      * @return 文件 URL 和原始文件名
      */
+    @RateLimit(key = "upload", limit = 5, window = 60, message = "上传过于频繁，请1分钟后再试")
     @PostMapping("/avatar")
     public Result<Map<String, String>> uploadAvatar(@RequestParam("file") MultipartFile file) {
         try {
             String originalName = file.getOriginalFilename();
             String url = ossService.uploadFile(file, "avatar");
+            mqProducer.sendCacheWarm(url);
             return Result.ok(Map.of("url", url, "name", originalName != null ? originalName : "file"));
         } catch (Exception e) {
             log.error("头像上传失败", e);

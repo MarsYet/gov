@@ -13,6 +13,9 @@ public class SysNotification {
     private String title;
     private String content;
     private String type;
+    private String icon;
+    private String linkUrl;
+    private String category;
     private Long relatedId;
     private Integer isRead;
     private LocalDateTime createTime;

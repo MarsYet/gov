@@ -3,6 +3,7 @@ package com.gov.chengdu.controller;
 import com.gov.chengdu.annotation.OperationLog;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.gov.chengdu.common.PageResult;
+import com.gov.chengdu.annotation.RateLimit;
 import com.gov.chengdu.common.Result;
 import com.gov.chengdu.dto.AssignDTO;
 import com.gov.chengdu.dto.ProcessDTO;
@@ -29,6 +30,7 @@ public class WorkorderController {
     private final SecurityUtil securityUtil;
 
     @OperationLog(module = "工单管理", action = "创建")
+    @RateLimit(key = "submit", limit = 3, window = 60, message = "提交过于频繁，请1分钟后再试")
     @PostMapping("/create")
     @PreAuthorize("hasAnyRole('citizen')")
     public Result<BizWorkorder> create(@Valid @RequestBody WorkorderDTO dto) {

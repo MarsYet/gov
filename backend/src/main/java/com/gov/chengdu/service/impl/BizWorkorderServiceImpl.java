@@ -11,6 +11,7 @@ import com.gov.chengdu.dto.ProcessDTO;
 import com.gov.chengdu.dto.RateDTO;
 import com.gov.chengdu.dto.WorkorderDTO;
 import com.gov.chengdu.entity.*;
+import com.gov.chengdu.mq.MqProducer;
 import com.gov.chengdu.mapper.*;
 import com.gov.chengdu.service.BizWorkorderService;
 import com.gov.chengdu.vo.DashboardVO;
@@ -37,6 +38,7 @@ public class BizWorkorderServiceImpl extends ServiceImpl<BizWorkorderMapper, Biz
     private final SysDistrictMapper districtMapper;
     private final SysNoticeMapper noticeMapper;
     private final SysNotificationMapper notificationMapper;
+    private final MqProducer mqProducer;
     private final BizWorkorderMapper workorderMapper;
     private final com.gov.chengdu.service.BizCertificateService certificateService;
     private final com.gov.chengdu.mapper.BizServiceItemMapper serviceItemMapper;

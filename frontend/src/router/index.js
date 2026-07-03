@@ -34,6 +34,7 @@ const CmsDetail = () => import('@/views/cms/Detail.vue')
 const CmsAdminList = () => import('@/views/cms/AdminList.vue')
 const CmsEdit = () => import('@/views/cms/Edit.vue')
 const CmsColumnManage = () => import('@/views/cms/ColumnManage.vue')
+const NotificationCenter = () => import('@/views/notification/NotificationCenter.vue')
 
 const routes = [
   {
@@ -236,6 +237,12 @@ const routes = [
         name: 'Profile',
         component: Profile,
         meta: { title: '个人中心', allowAnonymous: true }
+      },
+      {
+        path: 'notifications',
+        name: 'NotificationCenter',
+        component: NotificationCenter,
+        meta: { title: '消息通知' }
       }
     ]
   },

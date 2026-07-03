@@ -1,4 +1,7 @@
+
 package com.gov.chengdu.controller;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -78,6 +81,7 @@ public class BizServiceItemController {
      * 根据分类ID查询事项列表（不分页）
      */
     @GetMapping("/listByCategory/{categoryId}")
+    @Cacheable(value = "service", key = "'category:' + #categoryId")
     public Result<List<BizServiceItem>> listByCategory(@PathVariable Long categoryId) {
         LambdaQueryWrapper<BizServiceItem> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(BizServiceItem::getCategoryId, categoryId)
@@ -92,6 +96,7 @@ public class BizServiceItemController {
      * 查询事项详情
      */
     @GetMapping("/{id}")
+    @Cacheable(value = "service", key = "'item:' + #id")
     public Result<BizServiceItem> getById(@PathVariable Long id) {
         BizServiceItem item = bizServiceItemService.getById(id);
         if (item == null) {
@@ -104,6 +109,7 @@ public class BizServiceItemController {
      * 查询所有事项分类（带事项数量）
      */
     @GetMapping("/categories")
+    @Cacheable(value = "service", key = "'categories'")
     public Result<List<BizServiceItem>> categories() {
         // 这里简化处理，返回分类列表
         // 实际应该关联 sys_category 表

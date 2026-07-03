@@ -237,21 +237,37 @@ export function publishNotice(id) {
   return request.put(`/system/notice/${id}/publish`)
 }
 
-// ==================== 通知 ====================
+// ==================== 消息通知 ====================
 export function getNotifications(params) {
-  return request.get('/system/notification/list', { params })
+  return request.get('/notification/list', { params })
 }
 
 export function getUnreadCount() {
-  return request.get('/system/notification/unread-count')
+  return request.get('/notification/unread-count')
+}
+
+export function getUnreadStats() {
+  return request.get('/notification/unread-stats')
 }
 
 export function markRead(id) {
-  return request.put(`/system/notification/read/${id}`)
+  return request.put(`/notification/read/${id}`)
+}
+
+export function markReadBatch(ids) {
+  return request.put('/notification/read-batch', { ids })
 }
 
 export function markAllRead() {
-  return request.put('/system/notification/read-all')
+  return request.put('/notification/read-all')
+}
+
+export function deleteNotification(id) {
+  return request.delete(`/notification/${id}`)
+}
+
+export function deleteNotificationBatch(ids) {
+  return request.delete('/notification/batch', { data: { ids } })
 }
 
 // ==================== 系统配置 ====================

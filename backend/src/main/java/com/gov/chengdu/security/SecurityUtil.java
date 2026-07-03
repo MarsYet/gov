@@ -24,4 +24,13 @@ public class SecurityUtil {
         UserPrincipal user = currentUser();
         return user != null ? user.getRoleCode() : null;
     }
+
+    /** 获取当前用户ID，未登录返回null */
+    public Long currentUserIdOrNull() {
+        try {
+            return currentUserId();
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

@@ -19,6 +19,7 @@
         </nav>
 
         <div class="header-right">
+          <NotificationBell />
           <el-dropdown trigger="click">
             <div class="header-user">
               <span class="user-avatar">{{ (userStore.realName || 'U').charAt(0) }}</span>
@@ -71,6 +72,7 @@ import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { ArrowDown, User, Lock, SwitchButton, ChatDotSquare } from '@element-plus/icons-vue'
 import SiteFooter from '@/components/SiteFooter.vue'
+import NotificationBell from '@/components/NotificationBell.vue'
 
 const router = useRouter()
 const userStore = useUserStore()

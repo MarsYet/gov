@@ -1,4 +1,7 @@
+
 package com.gov.chengdu.controller;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 
 import com.gov.chengdu.annotation.OperationLog;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -37,19 +40,22 @@ public class SystemController {
 
     // ============ 区管理 ============
     @GetMapping("/district/list")
+    @Cacheable(value = "district", key = "'list'")
     public Result<List<SysDistrict>> districtList() {
         return Result.ok(districtService.activeDistricts());
     }
 
     @GetMapping("/district/all")
     @PreAuthorize("hasAnyRole('city_admin','super_admin')")
+    @Cacheable(value = "district", key = "'all'")
     public Result<List<SysDistrict>> districtAll() {
         return Result.ok(districtService.list());
     }
 
     @OperationLog(module = "系统管理", action = "新增区划")
     @PostMapping("/district")
-    @PreAuthorize("hasAnyRole('city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('city_admin','super_admin')")@CacheEvict(value = "district", allEntries = true)
+
     public Result<String> createDistrict(@RequestBody SysDistrict district) {
         districtService.save(district);
         return Result.ok();
@@ -57,7 +63,8 @@ public class SystemController {
 
     @OperationLog(module = "系统管理", action = "编辑区划")
     @PutMapping("/district")
-    @PreAuthorize("hasAnyRole('city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('city_admin','super_admin')")@CacheEvict(value = "district", allEntries = true)
+
     public Result<String> updateDistrict(@RequestBody SysDistrict district) {
         if (district == null || district.getId() == null) {
             return Result.fail("区划ID不能为空");
@@ -75,6 +82,7 @@ public class SystemController {
 
     // ============ 部门管理 ============
     @GetMapping("/dept/list")
+    @Cacheable(value = "dept", key = "'list:' + (#districtId != null ? #districtId : 'all')")
     public Result<List<SysDept>> deptList(@RequestParam(required = false) Long districtId) {
         return Result.ok(deptService.listByDistrict(districtId));
     }
@@ -82,6 +90,7 @@ public class SystemController {
     @OperationLog(module = "系统管理", action = "新增部门")
     @PostMapping("/dept")
     @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")
+    @CacheEvict(value = "dept", allEntries = true)
     public Result<String> createDept(@RequestBody SysDept dept) {
         deptService.createDept(dept);
         return Result.ok("新增成功");
@@ -89,7 +98,8 @@ public class SystemController {
 
     @OperationLog(module = "系统管理", action = "编辑部门")
     @PutMapping("/dept")
-    @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")@CacheEvict(value = "dept", allEntries = true)
+
     public Result<String> updateDept(@RequestBody SysDept dept) {
         if (dept == null || dept.getId() == null) {
             return Result.fail("部门ID不能为空");
@@ -107,7 +117,8 @@ public class SystemController {
 
     @OperationLog(module = "系统管理", action = "删除部门")
     @DeleteMapping("/dept/{id}")
-    @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('district_admin','city_admin','super_admin')")@CacheEvict(value = "dept", allEntries = true)
+
     public Result<String> deleteDept(@PathVariable Long id) {
         deptService.deleteDept(id);
         return Result.ok("删除成功");
@@ -178,6 +189,7 @@ public class SystemController {
 
     // ============ 事项分类 ============
     @GetMapping("/category/list")
+    @Cacheable(value = "dept", key = "'categories'")
     public Result<List<SysCategory>> categoryList() {
         return Result.ok(categoryMapper.selectList(null));
     }
@@ -201,7 +213,8 @@ public class SystemController {
     // ============ 区状态切换 ============
     @OperationLog(module = "系统管理", action = "启停区划")
     @PutMapping("/district/{id}/toggle-status")
-    @PreAuthorize("hasAnyRole('city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('city_admin','super_admin')")@CacheEvict(value = "district", allEntries = true)
+
     public Result<String> toggleDistrictStatus(@PathVariable Long id) {
         SysDistrict district = districtService.getById(id);
         if (district == null) return Result.fail("区不存在");
