@@ -41,12 +41,44 @@ def main():
     print("政务服务系统全链路测试")
     print("="*60)
     
+    # 0. 获取验证码
+    captcha_result = test_api(
+        "0. 获取验证码",
+        "GET",
+        f"{BASE_URL}/auth/captcha"
+    )
+    captcha_data = captcha_result.get('data', {})
+    captcha_key = captcha_data.get('captchaKey', '')
+    captcha_code = None
+    
+    # 从验证码图片URL解析验证码（hutool的ShearCaptcha是4位数字字母）
+    # 测试环境：通过Redis直接获取验证码值
+    try:
+        import subprocess
+        result = subprocess.run(
+            ['docker', 'exec', 'gov-redis', 'redis-cli', '-a', 'redis123456', '--no-auth-warning', 
+             'get', f'captcha:{captcha_key}'],
+            capture_output=True, text=True, timeout=5
+        )
+        captcha_code = result.stdout.strip().strip('"')
+        if not captcha_code:
+            captcha_code = None
+    except:
+        captcha_code = None
+    
+    # fallback: 如果无法从Redis获取，跳过验证码测试
+    if not captcha_code:
+        print("\n⚠ 无法获取验证码，跳过测试（请确保Redis可访问）")
+        return
+    
+    print(f"\n✓ 验证码: {captcha_code}")
+    
     # 1. 登录获取token
     result = test_api(
         "1. 用户登录",
         "POST",
         f"{BASE_URL}/auth/login",
-        data={"username": "cdjqsm1", "password": "123456"}
+        data={"username": "cdjqsm1", "password": "123456", "captchaKey": captcha_key, "captcha": captcha_code}
     )
     if not result or result.get('code') != 200:
         print("\n❌ 登录失败，测试终止")
@@ -158,7 +190,7 @@ def main():
     test_api(
         "11. 获取部门统计",
         "GET",
-        f"{BASE_URL}/statistics/dept?deptId=1",
+        f"{BASE_URL}/statistics/dept/summary?deptId=1",
         headers=headers
     )
     
@@ -166,7 +198,7 @@ def main():
     test_api(
         "12. 获取区域统计",
         "GET",
-        f"{BASE_URL}/statistics/district?districtId=1",
+        f"{BASE_URL}/statistics/district/summary?districtId=1",
         headers=headers
     )
     

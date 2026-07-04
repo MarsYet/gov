@@ -9,6 +9,15 @@ export function register(data) {
   return request.post('/auth/register', data)
 }
 
+// ==================== 手机号登录 ====================
+export function sendSmsCode(phone) {
+  return request.post('/auth/send-sms-code', { phone })
+}
+
+export function loginByPhone(phone, code) {
+  return request.post('/auth/login-by-phone', { phone, code })
+}
+
 export function logout() {
   return request.post('/auth/logout')
 }
@@ -371,29 +380,53 @@ export function getFavoriteCount() {
 }
 
 // ==================== 部门统计 ====================
-export function getDeptStatistics(deptId) {
-  return request.get('/statistics/dept', { params: { deptId } })
+export function getDeptSummary(deptId) {
+  return request.get('/statistics/dept/summary', { params: { deptId } })
 }
 
-export function getDeptRatingStatistics(deptId) {
+export function getStatisticsDeptList() {
+  return request.get('/statistics/dept/list')
+}
+
+export function getDeptStatusDistribution(deptId) {
+  return request.get('/statistics/dept/status', { params: { deptId } })
+}
+
+export function getDeptRatingDistribution(deptId) {
   return request.get('/statistics/dept/rating', { params: { deptId } })
 }
 
-export function getDeptMonthlyStatistics(deptId) {
+export function getDeptMonthlyTrend(deptId) {
   return request.get('/statistics/dept/monthly', { params: { deptId } })
 }
 
-// ==================== 地区统计 ====================
-export function getDistrictStatistics(districtId) {
-  return request.get('/statistics/district', { params: { districtId } })
+export function getDeptWorkorderList(params) {
+  return request.get('/statistics/dept/orders', { params })
 }
 
-export function getDistrictRatingStatistics(districtId) {
+// ==================== 区域统计 ====================
+export function getDistrictSummary(districtId) {
+  return request.get('/statistics/district/summary', { params: { districtId } })
+}
+
+export function getStatisticsDistrictList() {
+  return request.get('/statistics/district/list')
+}
+
+export function getDistrictStatusDistribution(districtId) {
+  return request.get('/statistics/district/status', { params: { districtId } })
+}
+
+export function getDistrictRatingDistribution(districtId) {
   return request.get('/statistics/district/rating', { params: { districtId } })
 }
 
-export function getDistrictMonthlyStatistics(districtId) {
+export function getDistrictMonthlyTrend(districtId) {
   return request.get('/statistics/district/monthly', { params: { districtId } })
+}
+
+export function getDistrictWorkorderList(params) {
+  return request.get('/statistics/district/orders', { params })
 }
 
 // ==================== 投诉/建议/举报/反映 ====================

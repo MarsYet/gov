@@ -66,6 +66,7 @@ com/gov/chengdu/dto/ProcessDTO.class
 com/gov/chengdu/controller/DashboardController.class
 com/gov/chengdu/common/enums/RoleCode.class
 com/gov/chengdu/common/Result.class
+com/gov/chengdu/controller/PhoneLoginController.class
 com/gov/chengdu/controller/CaptchaController.class
 com/gov/chengdu/mq/DlxConsumer.class
 com/gov/chengdu/security/SecurityUtil.class
@@ -75,6 +76,7 @@ com/gov/chengdu/vo/DashboardVO.class
 com/gov/chengdu/service/TokenSessionService.class
 com/gov/chengdu/config/RedisCacheConfig.class
 com/gov/chengdu/controller/SseController.class
+com/gov/chengdu/config/JacksonConfig.class
 com/gov/chengdu/entity/CmsColumn.class
 com/gov/chengdu/controller/AuthController.class
 com/gov/chengdu/entity/BizComplaint.class
@@ -88,6 +90,7 @@ com/gov/chengdu/service/PermissionCacheService.class
 com/gov/chengdu/mapper/CmsColumnMapper.class
 com/gov/chengdu/entity/BizWorkorder.class
 com/gov/chengdu/mapper/BizWorkorderLogMapper.class
+com/gov/chengdu/controller/CmsController.class
 com/gov/chengdu/common/PageResult.class
 com/gov/chengdu/security/RateLimiter.class
 com/gov/chengdu/service/BizComplaintService.class

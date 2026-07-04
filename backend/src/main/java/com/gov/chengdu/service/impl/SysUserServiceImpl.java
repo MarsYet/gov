@@ -14,6 +14,7 @@ import com.gov.chengdu.service.SysUserService;
 import com.gov.chengdu.vo.UserVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,6 +31,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final RedisTemplate<String, Object> redisTemplate;
+    private final StringRedisTemplate stringRedisTemplate;
     private final SysLoginLogMapper loginLogMapper;
     private final SysUserMapper sysUserMapper;
     private final SysDeptMapper sysDeptMapper;
@@ -37,17 +39,18 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
     @Override
     public Map<String, Object> login(LoginDTO loginDTO) {
-        // 验证码校验
-        if (loginDTO.getCaptchaKey() != null && !loginDTO.getCaptchaKey().isEmpty()) {
-            String cachedCode = (String) redisTemplate.opsForValue().get("captcha:" + loginDTO.getCaptchaKey());
-            if (cachedCode == null) {
-                throw new RuntimeException("验证码已过期，请刷新");
-            }
-            if (loginDTO.getCaptcha() == null || !cachedCode.equalsIgnoreCase(loginDTO.getCaptcha())) {
-                throw new RuntimeException("验证码错误");
-            }
-            redisTemplate.delete("captcha:" + loginDTO.getCaptchaKey());
+        // 验证码校验（必填）
+        if (loginDTO.getCaptchaKey() == null || loginDTO.getCaptchaKey().isEmpty()) {
+            throw new RuntimeException("验证码不能为空");
         }
+        String cachedCode = stringRedisTemplate.opsForValue().get("captcha:" + loginDTO.getCaptchaKey());
+        if (cachedCode == null) {
+            throw new RuntimeException("验证码已过期，请刷新");
+        }
+        if (loginDTO.getCaptcha() == null || !cachedCode.equalsIgnoreCase(loginDTO.getCaptcha())) {
+            throw new RuntimeException("验证码错误");
+        }
+        stringRedisTemplate.delete("captcha:" + loginDTO.getCaptchaKey());
 
         SysUser user = lambdaQuery().eq(SysUser::getUsername, loginDTO.getUsername()).one();
         if (user == null) {
@@ -94,9 +97,22 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     @Override
     @Transactional
     public SysUser register(SysUser user) {
+        // 手机号必填
+        if (user.getPhone() == null || user.getPhone().isEmpty()) {
+            throw new RuntimeException("手机号不能为空");
+        }
+        if (!user.getPhone().matches("^1[3-9]\\d{9}$")) {
+            throw new RuntimeException("手机号格式不正确");
+        }
+        // 账号唯一性检查
         SysUser exist = lambdaQuery().eq(SysUser::getUsername, user.getUsername()).one();
         if (exist != null) {
             throw new RuntimeException("账号已存在");
+        }
+        // 手机号唯一性检查
+        exist = lambdaQuery().eq(SysUser::getPhone, user.getPhone()).one();
+        if (exist != null) {
+            throw new RuntimeException("该手机号已被注册");
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRoleCode(RoleCode.CITIZEN.getCode());
@@ -225,4 +241,39 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
             default -> roleCode;
         };
     }
+    @Override
+    public SysUser findByPhone(String phone) {
+        return lambdaQuery().eq(SysUser::getPhone, phone).one();
+    }
+
+    @Override
+    public Map<String, Object> loginByUser(SysUser user) {
+        String accessToken = jwtUtil.generateToken(user.getId(), user.getUsername(), user.getRoleCode(), user.getRealName());
+        String refreshToken = jwtUtil.generateRefreshToken(user.getId());
+
+        user.setLastLoginTime(LocalDateTime.now());
+        updateById(user);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("accessToken", accessToken);
+        result.put("refreshToken", refreshToken);
+        result.put("userId", user.getId());
+        result.put("username", user.getUsername());
+        result.put("realName", user.getRealName());
+        result.put("roleCode", user.getRoleCode());
+        result.put("phone", user.getPhone());
+        result.put("avatar", user.getAvatar());
+        result.put("districtId", user.getDistrictId());
+        result.put("districtName", user.getDistrictName());
+        result.put("deptId", user.getDeptId());
+        result.put("deptName", user.getDeptName());
+        return result;
+    }
+
+    @Override
+    public void recordSmsLog(String phone, String code, String type, String ip) {
+        // 使用JDBC直接插入，避免额外Mapper
+        baseMapper.insertSmsLog(phone, code, type, ip);
+    }
+
 }

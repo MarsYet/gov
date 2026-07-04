@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { login as loginApi, getUserInfo as getUserInfoApi } from '@/api/index'
+import { login as loginApi, getUserInfo as getUserInfoApi, loginByPhone as loginByPhoneApi } from '@/api/index'
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -25,8 +25,8 @@ export const useUserStore = defineStore('user', {
     userId: (state) => state.userInfo?.id || state.userInfo?.userId
   },
   actions: {
-    async login(username, password) {
-      const res = await loginApi({ username, password })
+    async login(username, password, captchaKey, captchaCode) {
+      const res = await loginApi({ username, password, captchaKey, captcha: captchaCode })
       const data = res.data
       this.token = data.accessToken
       const info = {
@@ -34,6 +34,28 @@ export const useUserStore = defineStore('user', {
         username: data.username,
         realName: data.realName,
         roleCode: data.roleCode,
+        avatar: data.avatar,
+        districtId: data.districtId,
+        districtName: data.districtName,
+        deptId: data.deptId,
+        deptName: data.deptName
+      }
+      this.userInfo = info
+      this.roles = [data.roleCode]
+      localStorage.setItem('token', data.accessToken)
+      localStorage.setItem('userInfo', JSON.stringify(info))
+      return res
+    },
+    async loginByPhone(phone, code) {
+      const res = await loginByPhoneApi(phone, code)
+      const data = res.data
+      this.token = data.accessToken
+      const info = {
+        id: data.userId,
+        username: data.username,
+        realName: data.realName,
+        roleCode: data.roleCode,
+        phone: data.phone,
         avatar: data.avatar,
         districtId: data.districtId,
         districtName: data.districtName,

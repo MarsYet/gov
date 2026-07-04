@@ -12,6 +12,7 @@
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/mapper/SysOperationLogMapper.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/StatsCounterService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/ChengduGovApplication.java
+/Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/controller/PhoneLoginController.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/controller/SseController.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/dto/WorkorderDTO.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/config/DataInitializer.java
@@ -107,6 +108,7 @@
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/CacheWarmupService.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/service/impl/StatisticsServiceImpl.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/dto/RateDTO.java
+/Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/config/JacksonConfig.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/entity/SysLoginLog.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/config/MybatisPlusConfig.java
 /Users/a1234/Desktop/gov/backend/src/main/java/com/gov/chengdu/entity/SysConfig.java

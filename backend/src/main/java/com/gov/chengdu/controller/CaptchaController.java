@@ -5,7 +5,7 @@ import cn.hutool.captcha.ShearCaptcha;
 import cn.hutool.core.util.IdUtil;
 import com.gov.chengdu.common.Result;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 @RequiredArgsConstructor
 public class CaptchaController {
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final StringRedisTemplate stringRedisTemplate;
 
     @GetMapping("/captcha")
     public Result<Map<String, String>> captcha() {
@@ -24,9 +24,9 @@ public class CaptchaController {
         String code = captcha.getCode();
         String captchaKey = IdUtil.fastSimpleUUID();
 
-        redisTemplate.opsForValue().set("captcha:" + captchaKey, code, 5, TimeUnit.MINUTES);
+        stringRedisTemplate.opsForValue().set("captcha:" + captchaKey, code, 5, TimeUnit.MINUTES);
 
         String base64 = captcha.getImageBase64Data();
-        return Result.ok(Map.of("captchaKey", captchaKey, "captchaImage", "data:image/png;base64," + base64));
+        return Result.ok(Map.of("captchaKey", captchaKey, "captchaImage", base64));
     }
 }

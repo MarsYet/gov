@@ -502,26 +502,52 @@ onMounted(async () => {
 
 /* 搜索横幅 */
 .search-banner {
-  background: linear-gradient(135deg, #1a56db 0%, #2563eb 100%);
-  padding: 48px 0 40px;
+  background: url('/images/banner-bg.jpg') center center / cover no-repeat;
+  background-color: #1a56db;
+  padding: 50px 0 45px;
+  position: relative;
+  overflow: hidden;
+}
+.search-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.12);
+  z-index: 0;
 }
 .banner-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
   text-align: center;
+  position: relative;
+  z-index: 1;
 }
 .banner-inner h1 {
   font-size: 28px;
   font-weight: 700;
   color: #fff;
-  margin: 0 0 8px;
+  margin: 0 auto 8px;
   letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  display: table;
+  background: rgba(20, 60, 140, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 6px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
 }
 .banner-sub {
   font-size: 14px;
-  color: rgba(255,255,255,0.75);
-  margin: 0 0 24px;
+  color: rgba(255,255,255,0.95);
+  margin: 0 auto 24px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  display: table;
+  background: rgba(20, 60, 140, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 4px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.15);
 }
 .search-box {
   max-width: 640px;
@@ -549,19 +575,26 @@ onMounted(async () => {
 }
 .hot-label {
   font-size: 13px;
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.95);
+  background: rgba(20, 60, 140, 0.75);
+  backdrop-filter: blur(6px);
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.15);
 }
 .hot-word {
   font-size: 13px;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255,255,255,0.95);
   cursor: pointer;
   padding: 2px 10px;
   border-radius: 12px;
-  background: rgba(255,255,255,0.12);
+  background: rgba(20, 60, 140, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.15);
   transition: all 0.2s;
 }
 .hot-word:hover {
-  background: rgba(255,255,255,0.25);
+  background: rgba(20, 60, 140, 0.9);
   color: #fff;
 }
 
@@ -833,9 +866,8 @@ onMounted(async () => {
 
 /* 政务公开全宽区块 */
 .cms-banner-section {
-  background: #fff;
-  padding: 28px 0 24px;
-  border-bottom: 1px solid #f0f0f0;
+  background: #f5f7fa;
+  padding: 40px 0 36px;
 }
 .cms-banner-inner {
   max-width: 1200px;
@@ -846,19 +878,19 @@ onMounted(async () => {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
   border-bottom: 2px solid #1a56db;
 }
 .cms-banner-title h2 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   letter-spacing: 0.02em;
 }
 .cms-banner-title p {
-  font-size: 13px;
+  font-size: 14px;
   color: #999;
   margin: 0;
 }
@@ -875,10 +907,10 @@ onMounted(async () => {
 /* 三栏网格：轮播 + 文章列表 + 热门榜 */
 .cms-banner-grid {
   display: grid;
-  grid-template-columns: 400px 1fr 260px;
-  gap: 20px;
+  grid-template-columns: 420px 1fr 280px;
+  gap: 24px;
   align-items: stretch;
-  height: 320px;
+  height: 400px;
 }
 
 /* 左：轮播 */
@@ -886,12 +918,12 @@ onMounted(async () => {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-  height: 320px;
+  height: 400px;
 }
 .cms-carousel-item {
   position: relative;
   width: 100%;
-  height: 320px;
+  height: 400px;
   cursor: pointer;
   overflow: hidden;
 }
@@ -940,30 +972,32 @@ onMounted(async () => {
 .cms-banner-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   min-width: 0;
   overflow: hidden;
 }
 .cms-banner-item {
   display: flex;
-  gap: 12px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
   border: 1px solid transparent;
   flex: 1;
   min-height: 0;
+  background: #fff;
 }
 .cms-banner-item:hover {
-  background: #f5f7fa;
-  border-color: #e8ecf1;
+  background: #f0f5ff;
+  border-color: #c7d8f0;
+  box-shadow: 0 2px 8px rgba(26,86,219,0.08);
 }
 .cms-banner-cover {
-  width: 96px;
-  height: 64px;
+  width: 120px;
+  height: 80px;
   object-fit: cover;
-  border-radius: 5px;
+  border-radius: 6px;
   flex-shrink: 0;
 }
 .cms-banner-content {
@@ -972,7 +1006,7 @@ onMounted(async () => {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
   padding: 2px 0;
 }
 .cms-banner-item-title {
@@ -981,7 +1015,7 @@ onMounted(async () => {
   gap: 5px;
 }
 .cms-banner-item-title h4 {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: #1a1a1a;
   margin: 0;
@@ -995,20 +1029,20 @@ onMounted(async () => {
   color: #1a56db;
 }
 .cms-banner-summary {
-  font-size: 11px;
-  color: #888;
+  font-size: 13px;
+  color: #666;
   margin: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 .cms-banner-meta {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: #999;
 }
 .cms-banner-meta span {
@@ -1292,7 +1326,7 @@ onMounted(async () => {
   }
   .cms-banner-carousel,
   .cms-carousel-item {
-    height: 260px;
+    height: 320px;
   }
   .cms-banner-hot {
     grid-column: 1 / -1;

@@ -1,0 +1,23 @@
+# Maven
+backend/target/
+target/
+
+# Node
+frontend/node_modules/
+node_modules/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local

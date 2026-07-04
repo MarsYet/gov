@@ -74,6 +74,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/system/category/list").permitAll()
                 // 公告公开访问
                 .requestMatchers(HttpMethod.GET, "/system/notice/list").permitAll()
+                // 区县列表公开访问（门户页需要）
+                .requestMatchers(HttpMethod.GET, "/system/district/list").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

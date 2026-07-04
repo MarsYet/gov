@@ -20,4 +20,13 @@ public interface SysUserService extends IService<SysUser> {
     void updateUser(SysUser user);
     void resetPassword(Long userId, String newPassword);
     void toggleStatus(Long userId);
+    /** 根据手机号查询用户 */
+    SysUser findByPhone(String phone);
+
+    /** 通过用户实体直接生成登录结果（手机验证码登录用） */
+    Map<String, Object> loginByUser(SysUser user);
+
+    /** 记录短信验证码发送日志 */
+    void recordSmsLog(String phone, String code, String type, String ip);
+
 }

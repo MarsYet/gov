@@ -59,6 +59,7 @@ SQL_FILES=(
     "testdata_12_user_address.sql"
     "testdata_13_cms_article.sql"
     "testdata_14_user_favorite.sql"
+    "testdata_15_statistics_enhance.sql"
 )
 
 # 执行 SQL 文件

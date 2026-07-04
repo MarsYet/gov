@@ -44,7 +44,7 @@ public class WorkorderController {
 
     @OperationLog(module = "工单管理", action = "分配")
     @PutMapping("/assign")
-    @PreAuthorize("hasAnyRole('dept_admin','district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('staff','dept_admin','district_admin','city_admin','super_admin')")
     public Result<String> assign(@Valid @RequestBody AssignDTO dto) {
         try {
             workorderService.assignOrder(securityUtil.currentUserId(), dto);
@@ -140,7 +140,7 @@ public class WorkorderController {
 
     @OperationLog(module = "工单管理", action = "受理")
     @PostMapping("/{id}/accept")
-    @PreAuthorize("hasAnyRole('dept_admin','district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('staff','dept_admin','district_admin','city_admin','super_admin')")
     public Result<String> accept(@PathVariable Long id) {
         try {
             workorderService.acceptOrder(securityUtil.currentUserId(), id);
@@ -152,7 +152,7 @@ public class WorkorderController {
 
     @OperationLog(module = "工单管理", action = "驳回")
     @PostMapping("/{id}/reject")
-    @PreAuthorize("hasAnyRole('dept_admin','district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('staff','dept_admin','district_admin','city_admin','super_admin')")
     public Result<String> reject(@PathVariable Long id, @RequestParam(required = false) String reason) {
         try {
             workorderService.rejectOrder(securityUtil.currentUserId(), id, reason);
@@ -164,7 +164,7 @@ public class WorkorderController {
 
     @OperationLog(module = "工单管理", action = "审批")
     @PostMapping("/{id}/approve")
-    @PreAuthorize("hasAnyRole('dept_admin','district_admin','city_admin','super_admin')")
+    @PreAuthorize("hasAnyRole('staff','dept_admin','district_admin','city_admin','super_admin')")
     public Result<String> approve(@PathVariable Long id, @RequestBody Map<String, String> body) {
         try {
             String opinion = body != null ? body.get("opinion") : null;
